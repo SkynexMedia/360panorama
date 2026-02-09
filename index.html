@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive Drone 360 Panorama</title>
+  <!-- Pannellum CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.css">
+  <!-- Pannellum JS -->
+  <script src="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #fff;
+    }
+    h1 {
+      text-align: center;
+      padding: 20px;
+    }
+    #panorama {
+      width: 100%;
+      height: 80vh; /* change to 100vh for fullscreen */
+    }
+  </style>
+</head>
+<body>
+
+<h1>Drone 360° Construction Panorama</h1>
+
+<div id="panorama"></div>
+
+<script>
+  // Initialize the interactive 360 viewer
+  pannellum.viewer('panorama', {
+      "type": "equirectangular",
+      "panorama": "construction360.jpg", // your 360 image
+      "autoLoad": true,
+      "yaw": 180,              // starting direction
+      "showZoomCtrl": true,    // show zoom controls
+      "hfov": 100              // horizontal field of view
+  });
+</script>
+
+</body>
+</html>
