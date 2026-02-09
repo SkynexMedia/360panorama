@@ -1,25 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>Interactive Drone 360 Panorama</title>
+
   <!-- Pannellum CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.css">
+
   <!-- Pannellum JS -->
   <script src="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.js"></script>
+
   <style>
+    /* Basic styles */
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #000;
+      background-color: #000;
       color: #fff;
     }
+
     h1 {
       text-align: center;
       padding: 20px;
     }
+
+    /* Panorama container */
     #panorama {
       width: 100%;
-      height: 80vh; /* change to 100vh for fullscreen */
+      height: 100vh; /* fullscreen view */
+    }
+
+    /* Optional: make text unselectable */
+    * {
+      user-select: none;
     }
   </style>
 </head>
@@ -30,14 +43,20 @@
 <div id="panorama"></div>
 
 <script>
-  // Initialize the interactive 360 viewer
+  // Initialize Pannellum viewer
   pannellum.viewer('panorama', {
       "type": "equirectangular",
-      "panorama": "construction360.jpg", // your 360 image
+      "panorama": "construction360.jpg", // your 360° image file
       "autoLoad": true,
-      "yaw": 180,              // starting direction
-      "showZoomCtrl": true,    // show zoom controls
-      "hfov": 100              // horizontal field of view
+      "yaw": 180,                  // starting horizontal angle
+      "pitch": 0,                  // starting vertical angle
+      "hfov": 100,                 // horizontal field of view (zoom level)
+      "minHfov": 50,               // min zoom
+      "maxHfov": 120,              // max zoom
+      "showZoomCtrl": true,        // show zoom controls
+      "showFullscreenCtrl": true,  // show fullscreen button
+      "mouseZoom": true,           // allow scroll to zoom
+      "hotSpotDebug": false        // set true to show hotspot debug (optional)
   });
 </script>
 
